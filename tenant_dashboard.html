@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+  
+  <title>Tenant Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+      <a href="home.html">🏠 Back to Home</a>
+  <h2>🏡 Tenant Dashboard</h2>
+  <a href="view.php">🔍 Browse Available Houses</a>
+  <table border="1" cellpadding="10">
+    <tr>
+      <th>Application ID</th><th>House ID</th><th>Applied On</th><th>Status</th>
+    </tr>
+    <?php while($row = mysqli_fetch_assoc($result)) { ?>
+    <tr>
+      <td><?= $row['id'] ?></td>
+      <td><?= $row['house_id'] ?></td>
+      <td><?= $row['applied_at'] ?></td>
+      <td><?= $row['status'] ?></td>
+    </tr>
+    <?php } ?>
+  </table>
+</body>
+</html>

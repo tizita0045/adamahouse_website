@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Landlord Dashboard</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <a href="home.html">🏠 Back to Home</a>
+  <h2>Welcome Landlord</h2>
+  <a href="../property/add.php">Add New Property</a>
+  <h3>Your Active Listings</h3>
+  <table border="1">
+    <tr><th>Title</th><th>Price</th><th>Action</th></tr>
+    <?php while($row = $result->fetch_assoc()): ?>
+      <tr>
+        <td><?= htmlspecialchars($row['title']) ?></td>
+        <td><?= number_format($row['price'], 2) ?> ETB</td>
+        <td>
+          <a href="../chapa/pay.php?property_id=<?= $row['id'] ?>&amount=<?= $row['price'] * 0.05 ?>">Remove (5% fee)</a>
+        </td>
+      </tr>
+    <?php endwhile; ?>
+  </table>
+</body>
+</html>

@@ -1,0 +1,20 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+
+  <title>Update Property</title>
+</head>
+<body>
+    <a href="home.html">🏠 Back to Home</a>
+<h2>✏️ Update House Info</h2>
+<form action="update_property.php" method="POST">
+  <input type="hidden" name="id" value="<?= $row['id'] ?>">
+  Title: <input type="text" name="title" value="<?= $row['title'] ?>" required><br><br>
+  Location: <input type="text" name="location" value="<?= $row['location'] ?>" required><br><br>
+  Price: <input type="number" name="price" value="<?= $row['price'] ?>" required><br><br>
+  Description: <textarea name="description"><?= $row['description'] ?></textarea><br><br>
+  <button type="submit">Update</button>
+</form>
+</body>
+</html>

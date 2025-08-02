@@ -1,0 +1,19 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Add Property</title>
+</head>
+<body>
+<h2>➕ Add New House</h2>
+<a href="home.html">🏠 Back to Home</a>
+<form action="add_property.php" method="POST" enctype="multipart/form-data">
+  Title: <input type="text" name="title" required><br><br>
+  Location: <input type="text" name="location" required><br><br>
+  Price (ETB): <input type="number" name="price" required>
+  Description: <textarea name="description" required></textarea><br><br>
+  Image: <input type="file" name="image" accept="image/*" required><br><br>
+  <button type="submit">Save</button>
+</form>
+</body>
+</html>
